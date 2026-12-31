@@ -1,0 +1,20 @@
+name: check
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: "41 5 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { rust: ["1.88", "stable"] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install "${{ matrix.rust }}" --profile minimal && rustup default "${{ matrix.rust }}"
+      - run: cargo test --locked
+      - run: cargo package --locked

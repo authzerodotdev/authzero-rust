@@ -1,0 +1,26 @@
+[package]
+name = "authzero"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Check tokens and webhooks from AuthZero, get tokens for services, and ask for access decisions"
+license = "Apache-2.0"
+homepage = "https://developers.authzero.dev/sdks"
+repository = "https://github.com/authzerodotdev/authzero-rust"
+keywords = ["oauth", "dpop", "webhooks", "authorization", "mcp"]
+categories = ["authentication", "web-programming"]
+include = ["/src", "/README.md", "/LICENSE"]
+
+[dependencies]
+base64 = "0.22"
+http = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+ring = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", default-features = false, features = ["rt", "sync"] }
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", default-features = false, features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
